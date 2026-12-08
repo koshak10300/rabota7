@@ -13,6 +13,18 @@ const formError = document.querySelector('#form-error');
 const addBtn = document.querySelector('#add');
 const cancelBtn = document.querySelector('#cancel');
 const listContainer = document.querySelector('#projects');
+const themeBtn = document.querySelector('#theme');
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === 'dark';
+  themeBtn.setAttribute('aria-pressed', String(isDark));
+  themeBtn.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+}
+
+function getPreferredTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 async function loadProjects() {
   const stored = readStorage();
@@ -20,16 +32,21 @@ async function loadProjects() {
   if (stored && stored.projects) {
     if (stored.corrupted) {
       alert('Сохраненные данные повреждены. Загружаем исходные проекты.');
+      state.theme = getPreferredTheme();
     } else {
       state.projects = stored.projects;
-      state.theme = stored.theme || 'light';
+      state.theme = stored.theme || getPreferredTheme();
       state.phase = 'success';
+      applyTheme(state.theme);
       render();
       return;
     }
+  } else {
+    state.theme = getPreferredTheme();
   }
 
   state.phase = 'loading';
+  applyTheme(state.theme);
   render();
 
   try {
@@ -69,6 +86,12 @@ function bindEvents() {
     queryInput.value = '';
     filterSelect.value = 'all';
     render();
+  });
+
+  themeBtn.addEventListener('click', () => {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    applyTheme(state.theme);
+    writeStorage(state.projects, state.theme);
   });
 
   addBtn.addEventListener('click', () => {
@@ -112,7 +135,6 @@ function bindEvents() {
     render();
   });
 
-  // Делегирование: Смена статуса
   listContainer.addEventListener('change', (e) => {
     if (e.target.matches('[data-action="status"]')) {
       const id = e.target.dataset.id;
@@ -123,7 +145,6 @@ function bindEvents() {
     }
   });
 
-  // Делегирование: Удаление
   listContainer.addEventListener('click', (e) => {
     if (e.target.matches('[data-action="delete"]')) {
       const id = e.target.dataset.id;

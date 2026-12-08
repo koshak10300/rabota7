@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a124139c-4053-49ae-8203-d1d6cd16a3f1" name="Changes" comment="логика выборки, состояния загрузки и рендеринг карточек">
-      <change beforePath="$PROJECT_DIR$/js/render.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/render.js" afterDir="false" />
-    </list>
+    <list default="true" id="a124139c-4053-49ae-8203-d1d6cd16a3f1" name="Changes" comment="изменение статуса и удаление проекта через делегирование событий" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -97,13 +95,40 @@
       <option name="project" value="LOCAL" />
       <updated>1796714163792</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="комбинированный поиск и фильтрация по статусу">
+      <option name="closed" value="true" />
+      <created>1796714339918</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796714339918</updated>
+    </task>
+    <task id="LOCAL-00006" summary="форма создания проекта с валидацией">
+      <option name="closed" value="true" />
+      <created>1796714483009</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796714483009</updated>
+    </task>
+    <task id="LOCAL-00007" summary="изменение статуса и удаление проекта через делегирование событий">
+      <option name="closed" value="true" />
+      <created>1796714586737</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796714586737</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="изначальные файлы для 7 практической" />
     <MESSAGE value="модель состояния и уровень хранения данных" />
     <MESSAGE value="логика выборки, состояния загрузки и рендеринг карточек" />
-    <option name="LAST_COMMIT_MESSAGE" value="логика выборки, состояния загрузки и рендеринг карточек" />
+    <MESSAGE value="комбинированный поиск и фильтрация по статусу" />
+    <MESSAGE value="форма создания проекта с валидацией" />
+    <MESSAGE value="изменение статуса и удаление проекта через делегирование событий" />
+    <option name="LAST_COMMIT_MESSAGE" value="изменение статуса и удаление проекта через делегирование событий" />
   </component>
 </project>
