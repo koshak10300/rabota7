@@ -4,6 +4,7 @@ const template = document.querySelector('#project-template');
 const container = document.querySelector('#projects');
 const msgEl = document.querySelector('#message');
 const retryBtn = document.querySelector('#retry');
+const resetBtn = document.querySelector('#reset');
 
 export function render() {
   const stats = getStats();
@@ -14,6 +15,7 @@ export function render() {
   container.innerHTML = '';
   msgEl.hidden = true;
   retryBtn.hidden = true;
+  resetBtn.hidden = true;
 
   if (state.phase === 'loading') {
     msgEl.textContent = 'Загрузка проектов...';
@@ -31,7 +33,13 @@ export function render() {
   const visibleProjects = getVisibleProjects();
 
   if (visibleProjects.length === 0) {
-    msgEl.textContent = 'Список проектов пуст.';
+    if (state.projects.length === 0) {
+      msgEl.textContent = 'Список проектов пуст.';
+      resetBtn.hidden = true;
+    } else {
+      msgEl.textContent = 'Ничего не найдено по вашему запросу.';
+      resetBtn.hidden = false;
+    }
     msgEl.hidden = false;
     return;
   }
