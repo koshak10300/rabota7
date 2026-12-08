@@ -1,4 +1,4 @@
-import { state, addProject } from './state.js';
+import { state, addProject, changeStatus, removeProject } from './state.js';
 import { readStorage, writeStorage } from './storage.js';
 import { render } from './render.js';
 
@@ -12,6 +12,7 @@ const form = document.querySelector('#form');
 const formError = document.querySelector('#form-error');
 const addBtn = document.querySelector('#add');
 const cancelBtn = document.querySelector('#cancel');
+const listContainer = document.querySelector('#projects');
 
 async function loadProjects() {
   const stored = readStorage();
@@ -33,7 +34,6 @@ async function loadProjects() {
 
   try {
     await new Promise(resolve => setTimeout(resolve, 400));
-
     const response = await fetch('./data/projects.json');
     if (!response.ok) throw new Error('Network error');
 
@@ -71,27 +71,22 @@ function bindEvents() {
     render();
   });
 
-  // Открытие диалога
   addBtn.addEventListener('click', () => {
     form.reset();
     formError.textContent = '';
     dialog.showModal();
   });
 
-  // Кнопка "Отмена"
   cancelBtn.addEventListener('click', () => {
     dialog.close();
   });
 
-  // Возврат фокуса при закрытии (по кнопке или Escape)
   dialog.addEventListener('close', () => {
     addBtn.focus();
   });
 
-  // Отправка формы
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-
     const title = form.elements.title.value.trim();
     const description = form.elements.description.value.trim();
 
@@ -105,19 +100,42 @@ function bindEvents() {
       return;
     }
 
-    // Добавляем проект и сохраняем
     addProject(title, description);
     writeStorage(state.projects, state.theme);
 
-    // Сбрасываем поиск и фильтр
     state.query = '';
     state.filter = 'all';
     queryInput.value = '';
     filterSelect.value = 'all';
 
-    // Закрываем и обновляем
     dialog.close();
     render();
+  });
+
+  // Делегирование: Смена статуса
+  listContainer.addEventListener('change', (e) => {
+    if (e.target.matches('[data-action="status"]')) {
+      const id = e.target.dataset.id;
+      const newStatus = e.target.value;
+      changeStatus(id, newStatus);
+      writeStorage(state.projects, state.theme);
+      render();
+    }
+  });
+
+  // Делегирование: Удаление
+  listContainer.addEventListener('click', (e) => {
+    if (e.target.matches('[data-action="delete"]')) {
+      const id = e.target.dataset.id;
+      const confirmed = window.confirm('Вы уверены, что хотите удалить этот проект?');
+
+      if (confirmed) {
+        removeProject(id);
+        writeStorage(state.projects, state.theme);
+        render();
+        addBtn.focus();
+      }
+    }
   });
 }
 
