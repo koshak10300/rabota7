@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a124139c-4053-49ae-8203-d1d6cd16a3f1" name="Changes" comment="изменение статуса и удаление проекта через делегирование событий" />
+    <list default="true" id="a124139c-4053-49ae-8203-d1d6cd16a3f1" name="Changes" comment="переключение темы и синхронизация локального хранилища">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/app.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -119,7 +123,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796714586737</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="переключение темы и синхронизация локального хранилища">
+      <option name="closed" value="true" />
+      <created>1796714685772</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796714685772</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -129,6 +141,7 @@
     <MESSAGE value="комбинированный поиск и фильтрация по статусу" />
     <MESSAGE value="форма создания проекта с валидацией" />
     <MESSAGE value="изменение статуса и удаление проекта через делегирование событий" />
-    <option name="LAST_COMMIT_MESSAGE" value="изменение статуса и удаление проекта через делегирование событий" />
+    <MESSAGE value="переключение темы и синхронизация локального хранилища" />
+    <option name="LAST_COMMIT_MESSAGE" value="переключение темы и синхронизация локального хранилища" />
   </component>
 </project>

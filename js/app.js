@@ -29,18 +29,17 @@ function getPreferredTheme() {
 async function loadProjects() {
   const stored = readStorage();
 
-  if (stored && stored.projects) {
-    if (stored.corrupted) {
-      alert('Сохраненные данные повреждены. Загружаем исходные проекты.');
-      state.theme = getPreferredTheme();
-    } else {
-      state.projects = stored.projects;
-      state.theme = stored.theme || getPreferredTheme();
-      state.phase = 'success';
-      applyTheme(state.theme);
-      render();
-      return;
-    }
+  // ИСПРАВЛЕНО: Корректная проверка на поврежденные данные
+  if (stored && stored.corrupted) {
+    alert('Сохраненные данные повреждены. Загружаем исходные проекты.');
+    state.theme = getPreferredTheme();
+  } else if (stored && stored.projects) {
+    state.projects = stored.projects;
+    state.theme = stored.theme || getPreferredTheme();
+    state.phase = 'success';
+    applyTheme(state.theme);
+    render();
+    return;
   } else {
     state.theme = getPreferredTheme();
   }
