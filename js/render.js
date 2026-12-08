@@ -64,6 +64,9 @@ export function render() {
     const deleteBtn = card.querySelector('[data-action="delete"]');
     deleteBtn.dataset.id = project.id;
 
+    const editBtn = card.querySelector('[data-action="edit"]');
+    editBtn.dataset.id = project.id;
+
     fragment.appendChild(clone);
   }
 

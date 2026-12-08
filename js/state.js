@@ -36,21 +36,21 @@ export function addProject(title, description) {
   return newProject;
 }
 
+export function updateProject(id, newTitle, newDescription) {
+  const project = state.projects.find(p => p.id === id);
+  if (project) {
+    project.title = newTitle.trim();
+    project.description = newDescription.trim();
+  }
+}
+
 export function changeStatus(id, newStatus) {
   const project = state.projects.find(p => p.id === id);
   if (!project) return;
-
   project.status = newStatus;
-
-  if (newStatus === 'new') {
-    project.progress = 0;
-  } else if (newStatus === 'done') {
-    project.progress = 100;
-  } else if (newStatus === 'in_progress') {
-    if (project.progress === 0 || project.progress === 100) {
-      project.progress = 50;
-    }
-  }
+  if (newStatus === 'new') project.progress = 0;
+  else if (newStatus === 'done') project.progress = 100;
+  else if (newStatus === 'in_progress' && (project.progress === 0 || project.progress === 100)) project.progress = 50;
 }
 
 export function removeProject(id) {

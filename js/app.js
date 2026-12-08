@@ -1,4 +1,4 @@
-import { state, addProject, changeStatus, removeProject } from './state.js';
+import { state, addProject, updateProject, changeStatus, removeProject } from './state.js';
 import { readStorage, writeStorage } from './storage.js';
 import { render } from './render.js';
 
@@ -8,12 +8,15 @@ const filterSelect = document.querySelector('#filter');
 const resetBtn = document.querySelector('#reset');
 
 const dialog = document.querySelector('#dialog');
+const dialogTitle = document.querySelector('#dialog-title');
 const form = document.querySelector('#form');
 const formError = document.querySelector('#form-error');
 const addBtn = document.querySelector('#add');
 const cancelBtn = document.querySelector('#cancel');
 const listContainer = document.querySelector('#projects');
 const themeBtn = document.querySelector('#theme');
+
+let editingId = null;
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -29,7 +32,6 @@ function getPreferredTheme() {
 async function loadProjects() {
   const stored = readStorage();
 
-  // ИСПРАВЛЕНО: Корректная проверка на поврежденные данные
   if (stored && stored.corrupted) {
     alert('Сохраненные данные повреждены. Загружаем исходные проекты.');
     state.theme = getPreferredTheme();
@@ -52,11 +54,9 @@ async function loadProjects() {
     await new Promise(resolve => setTimeout(resolve, 400));
     const response = await fetch('./data/projects.json');
     if (!response.ok) throw new Error('Network error');
-
     const data = await response.json();
     state.projects = data;
     state.phase = 'success';
-
     writeStorage(state.projects, state.theme);
     render();
   } catch (error) {
@@ -94,17 +94,19 @@ function bindEvents() {
   });
 
   addBtn.addEventListener('click', () => {
+    editingId = null;
+    dialogTitle.textContent = 'Новый проект';
+    form.querySelector('button[type="submit"]').textContent = 'Создать';
     form.reset();
     formError.textContent = '';
     dialog.showModal();
   });
 
-  cancelBtn.addEventListener('click', () => {
-    dialog.close();
-  });
+  cancelBtn.addEventListener('click', () => dialog.close());
 
   dialog.addEventListener('close', () => {
     addBtn.focus();
+    editingId = null;
   });
 
   form.addEventListener('submit', (event) => {
@@ -122,23 +124,24 @@ function bindEvents() {
       return;
     }
 
-    addProject(title, description);
+    if (editingId) {
+      updateProject(editingId, title, description);
+    } else {
+      addProject(title, description);
+      state.query = '';
+      state.filter = 'all';
+      queryInput.value = '';
+      filterSelect.value = 'all';
+    }
+
     writeStorage(state.projects, state.theme);
-
-    state.query = '';
-    state.filter = 'all';
-    queryInput.value = '';
-    filterSelect.value = 'all';
-
     dialog.close();
     render();
   });
 
   listContainer.addEventListener('change', (e) => {
     if (e.target.matches('[data-action="status"]')) {
-      const id = e.target.dataset.id;
-      const newStatus = e.target.value;
-      changeStatus(id, newStatus);
+      changeStatus(e.target.dataset.id, e.target.value);
       writeStorage(state.projects, state.theme);
       render();
     }
@@ -146,14 +149,25 @@ function bindEvents() {
 
   listContainer.addEventListener('click', (e) => {
     if (e.target.matches('[data-action="delete"]')) {
-      const id = e.target.dataset.id;
-      const confirmed = window.confirm('Вы уверены, что хотите удалить этот проект?');
-
-      if (confirmed) {
-        removeProject(id);
+      if (window.confirm('Вы уверены, что хотите удалить этот проект?')) {
+        removeProject(e.target.dataset.id);
         writeStorage(state.projects, state.theme);
         render();
         addBtn.focus();
+      }
+    }
+
+    if (e.target.matches('[data-action="edit"]')) {
+      const id = e.target.dataset.id;
+      const project = state.projects.find(p => p.id === id);
+      if (project) {
+        editingId = id;
+        dialogTitle.textContent = 'Редактировать проект';
+        form.querySelector('button[type="submit"]').textContent = 'Сохранить';
+        form.elements.title.value = project.title;
+        form.elements.description.value = project.description;
+        formError.textContent = '';
+        dialog.showModal();
       }
     }
   });
