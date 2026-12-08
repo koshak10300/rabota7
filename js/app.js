@@ -1,4 +1,4 @@
-import { state } from './state.js';
+import { state, addProject } from './state.js';
 import { readStorage, writeStorage } from './storage.js';
 import { render } from './render.js';
 
@@ -6,6 +6,12 @@ const retryBtn = document.querySelector('#retry');
 const queryInput = document.querySelector('#query');
 const filterSelect = document.querySelector('#filter');
 const resetBtn = document.querySelector('#reset');
+
+const dialog = document.querySelector('#dialog');
+const form = document.querySelector('#form');
+const formError = document.querySelector('#form-error');
+const addBtn = document.querySelector('#add');
+const cancelBtn = document.querySelector('#cancel');
 
 async function loadProjects() {
   const stored = readStorage();
@@ -62,6 +68,55 @@ function bindEvents() {
     state.filter = 'all';
     queryInput.value = '';
     filterSelect.value = 'all';
+    render();
+  });
+
+  // Открытие диалога
+  addBtn.addEventListener('click', () => {
+    form.reset();
+    formError.textContent = '';
+    dialog.showModal();
+  });
+
+  // Кнопка "Отмена"
+  cancelBtn.addEventListener('click', () => {
+    dialog.close();
+  });
+
+  // Возврат фокуса при закрытии (по кнопке или Escape)
+  dialog.addEventListener('close', () => {
+    addBtn.focus();
+  });
+
+  // Отправка формы
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const title = form.elements.title.value.trim();
+    const description = form.elements.description.value.trim();
+
+    if (title.length < 3 || title.length > 80) {
+      formError.textContent = 'Название должно содержать от 3 до 80 символов.';
+      return;
+    }
+
+    if (description.length < 5 || description.length > 240) {
+      formError.textContent = 'Описание должно содержать от 5 до 240 символов.';
+      return;
+    }
+
+    // Добавляем проект и сохраняем
+    addProject(title, description);
+    writeStorage(state.projects, state.theme);
+
+    // Сбрасываем поиск и фильтр
+    state.query = '';
+    state.filter = 'all';
+    queryInput.value = '';
+    filterSelect.value = 'all';
+
+    // Закрываем и обновляем
+    dialog.close();
     render();
   });
 }
