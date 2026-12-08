@@ -13,20 +13,22 @@ export function render() {
   document.querySelector('#done').textContent = stats.done;
 
   container.innerHTML = '';
-  msgEl.hidden = true;
-  retryBtn.hidden = true;
-  resetBtn.hidden = true;
 
   if (state.phase === 'loading') {
-    msgEl.textContent = 'Загрузка проектов...';
+    msgEl.textContent = 'Загрузка проектов (JSON)...';
+    msgEl.className = 'info';
     msgEl.hidden = false;
+    retryBtn.hidden = true;
+    resetBtn.hidden = true;
     return;
   }
 
   if (state.phase === 'error') {
-    msgEl.textContent = 'Ошибка загрузки данных. Проверьте соединение.';
+    msgEl.textContent = 'Ошибка: JSON файл не найден или произошла ошибка сети.';
+    msgEl.className = 'error';
     msgEl.hidden = false;
     retryBtn.hidden = false;
+    resetBtn.hidden = true;
     return;
   }
 
@@ -34,15 +36,25 @@ export function render() {
 
   if (visibleProjects.length === 0) {
     if (state.projects.length === 0) {
-      msgEl.textContent = 'Список проектов пуст.';
+      // Если удалили все проекты и обновили страницу
+      msgEl.textContent = 'Проекты не найдены. Ошибка загрузки или пустой список.';
+      msgEl.className = 'error';
       resetBtn.hidden = true;
     } else {
+      // Если просто ничего не найдено по фильтру
       msgEl.textContent = 'Ничего не найдено по вашему запросу.';
+      msgEl.className = 'info';
       resetBtn.hidden = false;
     }
     msgEl.hidden = false;
+    retryBtn.hidden = true;
     return;
   }
+
+  // Если есть карточки, мы НЕ трогаем msgEl, чтобы там оставалось
+  // последнее действие (создан, отредактирован и т.д.)
+  retryBtn.hidden = true;
+  resetBtn.hidden = true;
 
   const fragment = document.createDocumentFragment();
 

@@ -3,12 +3,25 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 syst
 header, main { max-width: 1200px; margin: auto; padding: var(--space); }
 header { display: flex; justify-content: space-between; align-items: center; }
 
+/* Стили для баннера состояния */
+.status-area { display: flex; align-items: center; gap: 12px; margin-block: var(--space); }
+#message {
+    margin: 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border);
+    font-weight: 500; flex: 1; font-size: 0.95rem;
+}
+#message.success { border-color: #22c55e; color: #166534; background: #f0fdf4; }
+:root[data-theme="dark"] #message.success { background: #14532d; color: #dcfce7; border-color: #22c55e; }
+#message.error { border-color: #ef4444; color: #991b1b; background: #fef2f2; }
+:root[data-theme="dark"] #message.error { background: #7f1d1d; color: #fee2e2; border-color: #ef4444; }
+#message.info { border-color: #3b82f6; color: #1e40af; background: #eff6ff; }
+:root[data-theme="dark"] #message.info { background: #1e3a8a; color: #dbeafe; border-color: #3b82f6; }
+
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space); margin-block: var(--space); }
 .stats > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space); font-size: 0.9rem; }
 .stats strong { display: block; font-size: 1.5rem; margin-top: 8px; }
 
 .toolbar { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space); margin-block: var(--space); align-items: end; }
-@media (max-width: 768px) { .toolbar { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .toolbar { grid-template-columns: 1fr; } .status-area { flex-direction: column; align-items: stretch; } }
 
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space); margin-top: var(--space); }
 @media (max-width: 500px) { .projects { grid-template-columns: 1fr; } }
@@ -38,5 +51,4 @@ dialog form button[type="button"] { background: transparent; color: var(--text);
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
-#message { margin-block: 16px; font-weight: 500; }
 #form-error { color: #d9534f; margin: 0; font-size: 0.9rem; }

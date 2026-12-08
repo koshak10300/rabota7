@@ -15,8 +15,15 @@ const addBtn = document.querySelector('#add');
 const cancelBtn = document.querySelector('#cancel');
 const listContainer = document.querySelector('#projects');
 const themeBtn = document.querySelector('#theme');
+const msgEl = document.querySelector('#message');
 
 let editingId = null;
+
+function setActionMessage(text, type = 'success') {
+  msgEl.textContent = text;
+  msgEl.className = type;
+  msgEl.hidden = false;
+}
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -34,6 +41,7 @@ async function loadProjects() {
 
   if (stored && stored.corrupted) {
     alert('Сохраненные данные повреждены. Загружаем исходные проекты.');
+    setActionMessage('Данные в кэше были повреждены. Загружены исходные данные.', 'info');
     state.theme = getPreferredTheme();
   } else if (stored && stored.projects) {
     state.projects = stored.projects;
@@ -41,6 +49,12 @@ async function loadProjects() {
     state.phase = 'success';
     applyTheme(state.theme);
     render();
+
+    if (state.projects.length === 0) {
+      setActionMessage('Проекты не найдены. Ошибка загрузки.', 'error');
+    } else {
+      setActionMessage(`Успешно загружено проектов: ${state.projects.length}`, 'success');
+    }
     return;
   } else {
     state.theme = getPreferredTheme();
@@ -55,10 +69,18 @@ async function loadProjects() {
     const response = await fetch('./data/projects.json');
     if (!response.ok) throw new Error('Network error');
     const data = await response.json();
+
     state.projects = data;
     state.phase = 'success';
     writeStorage(state.projects, state.theme);
+
     render();
+
+    if (state.projects.length === 0) {
+      setActionMessage('Проекты не найдены. Ошибка загрузки.', 'error');
+    } else {
+      setActionMessage(`Успешно загружено проектов: ${state.projects.length}`, 'success');
+    }
   } catch (error) {
     console.error('Ошибка загрузки:', error);
     state.phase = 'error';
@@ -85,6 +107,7 @@ function bindEvents() {
     queryInput.value = '';
     filterSelect.value = 'all';
     render();
+    setActionMessage('Фильтры сброшены. Показаны все проекты.', 'info');
   });
 
   themeBtn.addEventListener('click', () => {
@@ -126,17 +149,21 @@ function bindEvents() {
 
     if (editingId) {
       updateProject(editingId, title, description);
+      writeStorage(state.projects, state.theme);
+      dialog.close();
+      render();
+      setActionMessage('Проект успешно отредактирован.', 'success');
     } else {
       addProject(title, description);
       state.query = '';
       state.filter = 'all';
       queryInput.value = '';
       filterSelect.value = 'all';
+      writeStorage(state.projects, state.theme);
+      dialog.close();
+      render();
+      setActionMessage(`Проект успешно создан. Всего проектов: ${state.projects.length}`, 'success');
     }
-
-    writeStorage(state.projects, state.theme);
-    dialog.close();
-    render();
   });
 
   listContainer.addEventListener('change', (e) => {
@@ -144,6 +171,7 @@ function bindEvents() {
       changeStatus(e.target.dataset.id, e.target.value);
       writeStorage(state.projects, state.theme);
       render();
+      setActionMessage('Статус проекта изменен.', 'info');
     }
   });
 
@@ -154,6 +182,12 @@ function bindEvents() {
         writeStorage(state.projects, state.theme);
         render();
         addBtn.focus();
+
+        if (state.projects.length === 0) {
+            setActionMessage('Все проекты удалены. Список пуст.', 'error');
+        } else {
+            setActionMessage(`Проект успешно удален. Осталось проектов: ${state.projects.length}`, 'success');
+        }
       }
     }
 

@@ -14,11 +14,20 @@
 </header>
 <main>
     <h1>Мои проекты</h1>
+
+    <!-- Баннер состояния над всем интерфейсом -->
+    <div class="status-area">
+        <p id="message" role="status">Загрузка данных...</p>
+        <button id="retry" hidden>Повторить</button>
+        <button id="reset" hidden>Сбросить фильтры</button>
+    </div>
+
     <section class="stats" aria-label="Статистика">
         <div>Всего <strong id="total">—</strong></div>
         <div>В работе <strong id="working">—</strong></div>
         <div>Завершено <strong id="done">—</strong></div>
     </section>
+
     <div class="toolbar">
         <label>Поиск <input id="query" type="search"></label>
         <label>Статус
@@ -31,9 +40,7 @@
         </label>
         <button id="add">Новый проект</button>
     </div>
-    <p id="message" role="status">Заготовка: реализуйте загрузку данных.</p>
-    <button id="retry" hidden>Повторить</button>
-    <button id="reset" hidden>Сбросить фильтры</button>
+
     <section id="projects" class="projects" aria-label="Проекты"></section>
 </main>
 
